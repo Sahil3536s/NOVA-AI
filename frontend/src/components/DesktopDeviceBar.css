@@ -1,0 +1,100 @@
+/* DesktopDeviceBar.css — Styles for desktop connection widget */
+
+.desktop-device-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.desktop-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full, 20px);
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background: var(--bg-card, rgba(18, 18, 26, 0.8));
+  transition: all 0.2s ease;
+}
+
+.desktop-status--connected {
+  border-color: rgba(34, 197, 94, 0.3);
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.desktop-status--disconnected {
+  border-color: rgba(239, 68, 68, 0.2);
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.desktop-status__dot {
+  font-size: 0.65rem;
+  display: inline-block;
+  line-height: 1;
+}
+
+.desktop-status__text {
+  color: var(--text-primary, #ffffff);
+  white-space: nowrap;
+}
+
+.desktop-status__info {
+  color: var(--text-muted, #888888);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.desktop-status__action {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  cursor: pointer;
+  margin-left: 4px;
+  transition: background 0.2s;
+}
+
+.desktop-status__action:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.desktop-status__action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.desktop-toast {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  z-index: 100;
+  animation: fadeIn 200ms ease;
+}
+
+.desktop-toast--success {
+  background: #064e3b;
+  color: #6ee7b7;
+  border: 1px solid #047857;
+}
+
+.desktop-toast--error {
+  background: #7f1d1d;
+  color: #fca5a5;
+  border: 1px solid #b91c1c;
+}
+
+@media (max-width: 600px) {
+  .desktop-status__info {
+    display: none;
+  }
+}

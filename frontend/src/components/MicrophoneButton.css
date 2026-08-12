@@ -1,0 +1,107 @@
+/* ============================================================
+   MicrophoneButton.css — Styles for Push-to-Talk Mic Control
+   ============================================================ */
+
+.mic-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: var(--radius-md, 12px);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  background: var(--bg-tertiary, rgba(255, 255, 255, 0.06));
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  position: relative;
+}
+
+.mic-button:hover:not(:disabled) {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.4);
+  color: #fff;
+}
+
+.mic-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Icon Wrapper */
+.mic-button__icon-wrapper {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mic-button__icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Listening State (Red Glowing Pulsing Mic) */
+.mic-button--listening {
+  background: rgba(239, 68, 68, 0.2) !important;
+  border-color: rgba(239, 68, 68, 0.6) !important;
+  color: #ef4444 !important;
+  padding: 0 12px;
+}
+
+.mic-button__icon--listening {
+  color: #ef4444;
+  animation: pulseMic 1.5s ease-in-out infinite;
+}
+
+.mic-button__pulse {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.4);
+  animation: ripple 1.5s ease-out infinite;
+}
+
+.mic-button__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ef4444;
+  letter-spacing: 0.02em;
+}
+
+/* Processing State */
+.mic-button--processing {
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #f59e0b;
+}
+
+.mic-button__icon--processing.spinning {
+  animation: spin 1s linear infinite;
+}
+
+/* Error State */
+.mic-button--error {
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+}
+
+/* Keyframes */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseMic {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes ripple {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}

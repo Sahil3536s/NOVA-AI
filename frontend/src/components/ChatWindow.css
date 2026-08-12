@@ -1,0 +1,230 @@
+/* ============================================================
+   ChatWindow.css — Main conversation area
+   ============================================================ */
+
+/* ---------- Outer wrapper ---------- */
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;           /* critical for flex scrolling */
+  background: var(--bg-base);
+}
+
+/* ---------- Messages scroll area ---------- */
+.chat-window__messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  scroll-behavior: smooth;
+}
+
+/* Center content on wide screens */
+@media (min-width: 768px) {
+  .chat-window__messages {
+    padding: 32px calc((100% - 760px) / 2 + 16px);
+    padding-left:  max(16px, calc((100% - 760px) / 2));
+    padding-right: max(16px, calc((100% - 760px) / 2));
+  }
+}
+
+/* ============================================================
+   Empty State
+   ============================================================ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 24px;
+  gap: 16px;
+  animation: fadeIn 600ms ease both;
+  flex: 1;
+}
+
+/* NOVA logo circle */
+.empty-state__logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  box-shadow:
+    0 0 0 12px rgba(99, 102, 241, 0.08),
+    0 0 0 24px rgba(99, 102, 241, 0.04);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+.empty-state__logo-letter {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.empty-state__title {
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.empty-state__subtitle {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  max-width: 380px;
+  line-height: 1.7;
+}
+
+/* Suggestion chips */
+.empty-state__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 8px;
+  max-width: 520px;
+}
+
+.empty-state__suggestion {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.empty-state__suggestion:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.empty-state__suggestion:active {
+  transform: translateY(0);
+}
+
+/* ============================================================
+   Typing Indicator
+   ============================================================ */
+.typing-indicator {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  animation: fadeIn 200ms ease both;
+}
+
+.typing-indicator__avatar {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  animation: glowPulse 1.5s ease-in-out infinite;
+}
+
+.typing-indicator__bubble {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--nova-bubble);
+  border: 1px solid var(--nova-bubble-border);
+  border-radius: var(--radius-lg);
+  border-bottom-left-radius: var(--radius-sm);
+  padding: 14px 18px;
+  backdrop-filter: blur(8px);
+}
+
+.typing-indicator__bubble span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  animation: dotBounce 1.2s ease-in-out infinite;
+}
+
+.typing-indicator__bubble span:nth-child(2) { animation-delay: 0.15s; }
+.typing-indicator__bubble span:nth-child(3) { animation-delay: 0.30s; }
+
+/* ============================================================
+   Error Banner
+   ============================================================ */
+.error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 16px 8px;
+  padding: 10px 14px;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius-md);
+  animation: fadeIn 250ms ease both;
+}
+
+@media (min-width: 768px) {
+  .error-banner {
+    margin-left:  max(16px, calc((100% - 760px) / 2));
+    margin-right: max(16px, calc((100% - 760px) / 2));
+  }
+}
+
+.error-banner__content {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+}
+
+.error-banner__icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--error-text);
+  margin-top: 2px;
+}
+
+.error-banner__content span {
+  font-size: 0.875rem;
+  color: var(--error-text);
+  line-height: 1.5;
+}
+
+.error-banner__dismiss {
+  background: transparent;
+  border: none;
+  color: var(--error-text);
+  cursor: pointer;
+  font-size: 0.8125rem;
+  opacity: 0.7;
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+  transition: opacity var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.error-banner__dismiss:hover {
+  opacity: 1;
+}

@@ -1,0 +1,307 @@
+/* ============================================================
+   Message.css — Styles for individual chat bubbles
+   ============================================================ */
+
+/* ---------- Base layout ---------- */
+.message {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  width: 100%;
+  animation-duration: 320ms;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.message--user {
+  flex-direction: row-reverse;
+  animation-name: slideInRight;
+}
+
+.message--assistant {
+  flex-direction: row;
+  animation-name: slideInLeft;
+}
+
+/* ---------- Avatar ---------- */
+.message__avatar {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.message__avatar--nova {
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+  color: #fff;
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.35);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* ---------- Body ---------- */
+.message__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: min(72%, 640px);
+}
+
+.message--user .message__body {
+  align-items: flex-end;
+}
+
+.message--assistant .message__body {
+  align-items: flex-start;
+}
+
+/* ---------- Tool Execution Badge ---------- */
+.message__tool-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  color: var(--accent-mid);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 2px;
+}
+
+.message__tool-icon {
+  font-size: 0.75rem;
+}
+
+/* Memory badge — slightly different tint (Stage 5) */
+.message__memory-badge {
+  background: rgba(34, 197, 94, 0.10);
+  border-color: rgba(34, 197, 94, 0.25);
+  color: #86efac;
+}
+
+/* ---------- Bubble ---------- */
+.message__bubble {
+  padding: 10px 15px;
+  border-radius: var(--radius-lg);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+/* User bubble — gradient */
+.message--user .message__bubble {
+  background: linear-gradient(135deg, var(--user-bubble-from), var(--user-bubble-to));
+  color: #fff;
+  border-bottom-right-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+
+/* NOVA bubble — glass card */
+.message--assistant .message__bubble {
+  background: var(--nova-bubble);
+  border: 1px solid var(--nova-bubble-border);
+  color: var(--text-primary);
+  border-bottom-left-radius: var(--radius-sm);
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- Meta (sender + timestamp + TTS button) ---------- */
+.message__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.message__sender {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent-mid);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.message__time {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* Per-message TTS Button */
+.message__tts-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  margin-left: 4px;
+}
+
+.message__tts-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.message__tts-btn--active {
+  color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.15);
+}
+
+/* ---------- Stage 6: Web Search badge ---------- */
+.message__web-badge {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.30);
+  color: #93c5fd;
+}
+
+/* ---------- Stage 6: Sources section ---------- */
+.message__sources {
+  margin-top: 10px;
+  animation: fadeIn 250ms ease;
+}
+
+.message__sources-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.message__sources-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---------- Source card ---------- */
+.source-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--text-secondary);
+  max-width: 220px;
+  transition: border-color var(--transition-fast), background var(--transition-fast),
+              box-shadow var(--transition-fast), color var(--transition-fast);
+}
+
+.source-card:hover {
+  border-color: rgba(59, 130, 246, 0.45);
+  background: rgba(59, 130, 246, 0.07);
+  color: #93c5fd;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.15);
+}
+
+.source-card__domain {
+  font-size: 0.75rem;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.source-card__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.source-card__title {
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+.source-card__source {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+.source-card:hover .source-card__source {
+  color: rgba(147, 197, 253, 0.7);
+}
+
+/* ---------- Multi-Step Execution Plan Cards (Stage 3) ---------- */
+.message__multi-steps {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.message__multi-steps-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-light, #a78bfa);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.message__steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.message__step-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.message__step-card--success {
+  border-left: 3px solid #10b981;
+}
+
+.message__step-card--failed {
+  border-left: 3px solid #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.message__step-status {
+  font-weight: bold;
+}
+
+.message__step-tool {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.message__step-args {
+  color: #888888;
+  font-family: monospace;
+  font-size: 0.7rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
